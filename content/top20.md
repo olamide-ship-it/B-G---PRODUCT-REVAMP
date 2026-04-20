@@ -4,7 +4,7 @@
 **SEO pattern:** `[brand] [type] price in Lagos` / `buy [brand] nigeria` as primary; long-tail variants, size and age expressions as secondary.
 **Copy structure:** Hook → Benefits → Use cases → CTA. Local triggers: owambe, Detty December, Lekki/VI/Ikoyi/Mainland, same-day delivery, sealed/original, WhatsApp.
 
-> Note: you listed **15 products** under the "top 20" heading. The 5 remaining slots are open — add them to `content/products.json` in the same shape before we apply.
+> Covers all **20 products**: 6 spirits, 4 whiskeys, 5 wines, plus Bols Vodka, Castillo Rum, Cîroc Vodka, Domino and Sweet Kiss.
 
 ## Scorecard (what each rewrite aims at)
 
@@ -25,16 +25,26 @@
 | Bella | bella sweet red wine lagos | 56 | 146 |
 | Lamothe Parrot | lamothe parrot bordeaux lagos | 60 | 145 |
 | Sandeman | sandeman port lagos | 54 | 148 |
+| Bols Vodka | bols vodka lagos | 54 | 142 |
+| Castillo | castillo rum lagos | 51 | 143 |
+| Cîroc | ciroc vodka lagos | 60 | 140 |
+| Domino | domino wine lagos | 51 | 140 |
+| Sweet Kiss | sweet kiss wine lagos | 54 | 148 |
 
 > Machine-readable copy lives in `content/products.json`. Edit there, then run the update script.
 
 ## Yoast fields we write
 
+**Yoast (Free):**
 - `_yoast_wpseo_title` → SEO title
 - `_yoast_wpseo_metadesc` → meta description
 - `_yoast_wpseo_focuskw` → focus keyword
 
-Secondary keywords are included in the JSON for reference; writing them to Yoast requires Premium (keyword synonyms field). We are not pushing those unless you confirm you have Yoast Premium.
+**Yoast Premium (enabled — you confirmed):**
+- `_yoast_wpseo_keywordsynonyms` → JSON list of synonyms for the focus keyphrase (from optional `synonyms` field in products.json)
+- `_yoast_wpseo_focuskeywords` → JSON list of `{keyword, score}` for related keyphrases (from the existing `secondary_keywords` field)
+
+> Premium verification: after applying to Casamigos, open the product in WP admin → Yoast SEO panel → confirm that the "Keyphrase synonyms" and "Related keyphrases" tabs are populated. If they are empty, Yoast may store them under a slightly different key on your version — flag it and we'll adjust.
 
 ## What we intentionally DON'T change
 

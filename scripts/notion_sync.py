@@ -76,6 +76,8 @@ def create_database():
                     {"name": "Meta Title", "color": "orange"},
                     {"name": "Meta Description", "color": "brown"},
                     {"name": "Focus Keyword", "color": "green"},
+                    {"name": "Synonyms", "color": "yellow"},
+                    {"name": "Related Keyphrases", "color": "red"},
                 ]
             }},
             "Notes": {"rich_text": {}},
@@ -122,6 +124,8 @@ def row_props(entry, now_iso):
     if "_yoast_wpseo_title" in meta_keys: changes.append("Meta Title")
     if "_yoast_wpseo_metadesc" in meta_keys: changes.append("Meta Description")
     if "_yoast_wpseo_focuskw" in meta_keys: changes.append("Focus Keyword")
+    if "_yoast_wpseo_keywordsynonyms" in meta_keys: changes.append("Synonyms")
+    if "_yoast_wpseo_focuskeywords" in meta_keys: changes.append("Related Keyphrases")
 
     status = "Completed" if applied else ("Error" if "error" in entry else "Pending")
 

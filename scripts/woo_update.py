@@ -32,6 +32,9 @@ API = f"{STORE}/wp-json/wc/v3"
 YOAST_TITLE = "_yoast_wpseo_title"
 YOAST_DESC = "_yoast_wpseo_metadesc"
 YOAST_FOCUS = "_yoast_wpseo_focuskw"
+# Yoast Premium only
+YOAST_SYNONYMS = "_yoast_wpseo_keywordsynonyms"
+YOAST_RELATED = "_yoast_wpseo_focuskeywords"
 
 
 def wc_get(path):
@@ -91,6 +94,16 @@ def process(row, apply_changes, log):
         yoast[YOAST_DESC] = row["meta_description"]
     if row.get("focus_keyword"):
         yoast[YOAST_FOCUS] = row["focus_keyword"]
+
+    # Yoast Premium: synonyms + related keyphrases.
+    # Stored by Yoast as JSON-encoded strings in the meta_data values.
+    if row.get("synonyms"):
+        yoast[YOAST_SYNONYMS] = json.dumps(row["synonyms"])
+    secondary = row.get("secondary_keywords") or []
+    if secondary:
+        yoast[YOAST_RELATED] = json.dumps(
+            [{"keyword": kw, "score": ""} for kw in secondary]
+        )
 
     payload = {}
     if row.get("new_title"):

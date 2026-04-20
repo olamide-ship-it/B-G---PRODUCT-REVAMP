@@ -77,6 +77,8 @@ python scripts/notion_sync.py --sync logs/update-apply-<timestamp>.json
 | Yoast SEO title | `meta_data._yoast_wpseo_title` | `meta_title` |
 | Yoast meta description | `meta_data._yoast_wpseo_metadesc` | `meta_description` |
 | Yoast focus keyword | `meta_data._yoast_wpseo_focuskw` | `focus_keyword` |
+| Yoast Premium synonyms | `meta_data._yoast_wpseo_keywordsynonyms` | `synonyms` (optional) |
+| Yoast Premium related keyphrases | `meta_data._yoast_wpseo_focuskeywords` | `secondary_keywords` |
 
 Price, stock, images, categories, slug and SKU are **not** modified.
 
